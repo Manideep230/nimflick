@@ -9,6 +9,7 @@ assert.equal(schema.url, canonical);
 assert.equal(schema.name, 'Nimflick');
 assert.equal(schema['@type'],'SoftwareApplication');
 assert.ok(fs.readFileSync('docs/sitemap.xml','utf8').includes('<loc>'+canonical+'</loc>'));
+assert.equal(fs.readFileSync('docs/sitemap.txt','utf8').trim(),canonical);
 for(const key of ['og:image','og:url','og:title','og:description','twitter:card','description'])
     assert.ok(html.includes('"'+key+'" content="'),key);
 assert.ok(html.includes('property="og:url" content="'+canonical+'"'));
