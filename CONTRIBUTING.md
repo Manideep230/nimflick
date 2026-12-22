@@ -16,6 +16,10 @@ Search [existing issues](https://github.com/Manideep230/nimflick/issues) first. 
 
 Keep review focused on behavior and reproducible evidence. Follow the [code of conduct](CODE_OF_CONDUCT.md).
 
+## Browser demo
+
+Open [the demo](https://manideep230.github.io/nimflick/) or serve the `docs` directory locally. With Node.js installed, run `node test/site.cjs` to check the sample matcher, page metadata, image dimensions and links. Node.js is optional for the Java app. Try dragging the note yourself, then reset and use the Move window button. Both paths should find the star. The demo only has access to the sample scene.
+
 ## Manual release checklist
 
 Run this on each supported OS in a disposable desktop session. Record the OS build, architecture, display scale, Java version and result for each step. Avoid real accounts, messages and documents.

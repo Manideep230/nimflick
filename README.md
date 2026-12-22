@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.png" width="100%" alt="Nimflick — Point once. Find it again.">
+  <a href="https://manideep230.github.io/nimflick/"><img src="docs/banner.png" width="100%" alt="Nimflick — Point once. Find it again. Try the interactive demo."></a>
 </p>
 
 <p align="center">
@@ -11,6 +11,7 @@
 <h1 align="center">Nimflick · Offline desktop assistant for Windows and macOS</h1>
 
 <p align="center">
+  <strong><a href="https://manideep230.github.io/nimflick/">Try the live demo</a></strong> &nbsp;·&nbsp;
   <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
   <a href="docs/guide.md">User guide</a> &nbsp;·&nbsp;
   <a href="docs/guide.md#optional-local-ai">Local AI</a> &nbsp;·&nbsp;
@@ -31,6 +32,8 @@ Visual matching works offline without an account, an API key or a GPU. For local
 </p>
 
 ## Quick start
+
+**Try it in your browser.** [Remember the star, drag the note and find it again](https://manideep230.github.io/nimflick/#demo). This one-size example searches pixels inside the sample scene. It needs no install or screen permissions.
 
 **Try the app.** [Get a development build](docs/build.md#get-a-development-build) for Windows, Apple silicon, or Intel Mac. Each native archive includes Java. Windows builds are unsigned and macOS builds are not notarized.
 
