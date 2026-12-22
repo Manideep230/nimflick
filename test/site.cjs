@@ -4,18 +4,22 @@ const fs = require('node:fs');
 const {locateTile} = require('../docs/demo.js');
 const html=fs.readFileSync('docs/index.html','utf8');
 const canonical=html.match(/rel="canonical" href="([^"]+)"/)[1];
+const base=new URL('./',canonical).href;
+assert.equal(canonical,base+'index.html');
 const schema=JSON.parse(html.match(/application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
 assert.equal(schema.url, canonical);
 assert.equal(schema.name, 'Nimflick');
 assert.equal(schema['@type'],'SoftwareApplication');
-assert.ok(fs.readFileSync('docs/sitemap.xml','utf8').includes('<loc>'+canonical+'</loc>'));
+const xml=fs.readFileSync('docs/sitemap.xml','utf8');
+assert.ok(xml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
+assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),[canonical]);
 assert.equal(fs.readFileSync('docs/sitemap.txt','utf8').trim(),canonical);
 for(const key of ['og:image','og:url','og:title','og:description','twitter:card','description'])
     assert.ok(html.includes('"'+key+'" content="'),key);
 assert.ok(html.includes('property="og:url" content="'+canonical+'"'));
 for(const [,field,value] of html.matchAll(/(href|src|content)="([^"]+)"/g)) {
     if(field==='href' && value.startsWith('#'))assert.ok(html.includes('id="'+value.slice(1)+'"'),value);
-    const local=value.startsWith(canonical) ? value.slice(canonical.length) : value;
+    const local=value.startsWith(base) ? value.slice(base.length) : value;
     if(/^[./\w-]+\.(?:png|gif|js|css)$/.test(local))
         assert.ok(fs.existsSync('docs/'+local),local);
 }
