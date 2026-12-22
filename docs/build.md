@@ -12,6 +12,8 @@ Open [Desktop builds](https://github.com/Manideep230/nimflick/actions/workflows/
 | `Nimflick-macos-arm64` | `Nimflick.app` for Apple silicon |
 | `Nimflick-macos-x64` | `Nimflick.app` for Intel Macs |
 
+The workflow launches each native app in Practice and checks the ZIP for errors. On macOS it also verifies the processor architecture, ad hoc signature and microphone permission description.
+
 These are development snapshots. Windows builds are unsigned. macOS builds use an ad hoc signature and have no Apple notarization. If your OS blocks a download, build locally from reviewed source. Avoid disabling system protections.
 
 ## Build locally

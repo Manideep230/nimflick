@@ -15,10 +15,12 @@ jobs:
         include:
           - runner: windows-2025
             target: windows-x64
-          - runner: macos-15
+          - runner: macos-26
             target: macos-arm64
+            arch: arm64
           - runner: macos-15-intel
             target: macos-x64
+            arch: x86_64
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 15
     steps:
@@ -39,10 +41,23 @@ jobs:
         run: |
           Copy-Item LICENSE,README.md -Destination build/native/Nimflick
           Compress-Archive -LiteralPath build/native/Nimflick -DestinationPath build/Nimflick-${{ matrix.target }}.zip
+      - name: Check macOS architecture and ad hoc signature
+        if: runner.os == 'macOS'
+        env:
+          EXPECTED_ARCH: ${{ matrix.arch }}
+        run: |
+          app=build/native/Nimflick.app
+          test "$(uname -m)" = "$EXPECTED_ARCH"
+          lipo "$app/Contents/MacOS/Nimflick" -verify_arch "$EXPECTED_ARCH"
+          codesign --verify --deep --strict "$app"
+          plutil -extract NSMicrophoneUsageDescription raw "$app/Contents/Info.plist"
       - name: Preserve macOS bundle permissions
         if: runner.os == 'macOS'
         run: |
           ditto -c -k --keepParent build/native/Nimflick.app build/Nimflick-${{ matrix.target }}.zip
+      - name: Test archive integrity
+        shell: bash
+        run: unzip -tq build/Nimflick-${{ matrix.target }}.zip
       - name: Upload app, portable JAR and license
         uses: actions/upload-artifact@v7
         with:
