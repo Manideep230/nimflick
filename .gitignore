@@ -1,0 +1,15 @@
+/build/
+/out/
+*.class
+*.jar
+*.log
+*.wav
+*.jfr
+*.hprof
+*.dmp
+.env*
+.DS_Store
+.idea/
+.vscode/
+Thumbs.db
+hs_err_pid*

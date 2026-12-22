@@ -1,0 +1,55 @@
+name: Desktop builds
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    name: Build ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-2025
+            target: windows-x64
+          - runner: macos-15
+            target: macos-arm64
+          - runner: macos-15-intel
+            target: macos-x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Run the test suite and build the portable JAR
+        run: java Build.java test
+      - name: Package and smoke-test the native launcher
+        run: java Package.java
+      - name: Prepare Windows archive
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Copy-Item LICENSE,README.md -Destination build/native/Nimflick
+          Compress-Archive -LiteralPath build/native/Nimflick -DestinationPath build/Nimflick-${{ matrix.target }}.zip
+      - name: Preserve macOS bundle permissions
+        if: runner.os == 'macOS'
+        run: |
+          ditto -c -k --keepParent build/native/Nimflick.app build/Nimflick-${{ matrix.target }}.zip
+      - name: Upload app, portable JAR and license
+        uses: actions/upload-artifact@v7
+        with:
+          name: Nimflick-${{ matrix.target }}
+          path: |
+            build/Nimflick-${{ matrix.target }}.zip
+            build/app/Nimflick.jar
+            LICENSE
+          if-no-files-found: error
+          compression-level: 0

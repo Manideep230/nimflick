@@ -1,0 +1,60 @@
+name: Bug report
+description: Describe unexpected behavior with a reproducible example.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a disposable document or the Practice canvas. Keep sensitive information out of public reports.
+        For a security issue, follow the [private reporting instructions](https://github.com/Manideep230/nimflick/blob/main/SECURITY.md).
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows x64
+        - macOS on Apple silicon
+        - macOS on Intel
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include your OS version, display scale, Java version and Nimflick build or commit.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Practice
+        - Capture or Guide
+        - Act
+        - Teach spot or matching
+        - Ollama
+        - Speech recognition
+        - Build or installation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a blank document.
+        2. Capture and select …
+        3. Preview …
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+      description: What did the preview show? What happened after approval?
+    validations:
+      required: true

@@ -1,0 +1,24 @@
+name: Feature request
+description: Propose a change to a specific desktop task.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What task are you trying to complete?
+      description: Describe the user, the current workflow and where it gets difficult.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How should Nimflick help?
+      description: Include an example command, what the preview should show and what needs approval.
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Alternatives and tradeoffs
+      description: Mention any new screen access, stored data, network calls or OS permissions.
