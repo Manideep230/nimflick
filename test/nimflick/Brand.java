@@ -12,7 +12,11 @@ import static nimflick.Art.*;
 final class Brand {
     static void render() throws IOException {
         ImageIO.write(draw(false), "png", new File("docs/banner.png"));
-        ImageIO.write(draw(true), "png", new File("build/social.png"));
+        ImageIO.write(draw(true), "png", new File("docs/social.png"));
+        var sky=new BufferedImage(Practice.W,Practice.H,BufferedImage.TYPE_INT_RGB);
+        var g=sky.createGraphics();
+        smooth(g);Practice.landscape(g);g.dispose();
+        ImageIO.write(sky,"png",new File("docs/sunset.png"));
     }
 
     private static BufferedImage draw(boolean social) {

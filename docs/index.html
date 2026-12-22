@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nimflick – Offline desktop assistant for Windows and macOS</title>
+  <meta name="description" content="Teach Nimflick a button and find it again after moving or zooming a window. Try the browser demo. Visual matching runs offline on Windows and macOS.">
+  <meta name="theme-color" content="#fbf9f4">
+  <link rel="canonical" href="https://manideep230.github.io/nimflick/">
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="stylesheet" href="./site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nimflick">
+  <meta property="og:title" content="Nimflick • Point once. Find it again.">
+  <meta property="og:description" content="Move a window and see Nimflick find the same button. Try the demo in your browser, then run the offline desktop assistant on Windows or macOS.">
+  <meta property="og:url" content="https://manideep230.github.io/nimflick/">
+  <meta property="og:image" content="https://manideep230.github.io/nimflick/social.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Nimflick cursor over a sunset mountain lake">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nimflick • Point once. Find it again.">
+  <meta name="twitter:description" content="An offline desktop assistant for Windows and macOS. Try finding a moving button right in your browser.">
+  <meta name="twitter:image" content="https://manideep230.github.io/nimflick/social.png">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nimflick",
+   "operatingSystem":"Windows, macOS","applicationCategory":"UtilitiesApplication",
+   "description":"A local-first desktop assistant that learns a visual bookmark and finds it after a window moves. Includes optional Ollama vision and whisper.cpp voice input.",
+   "url":"https://manideep230.github.io/nimflick/","image":"https://manideep230.github.io/nimflick/social.png","screenshot":"https://manideep230.github.io/nimflick/preview.png",
+   "softwareVersion":"0.2.0 preview","downloadUrl":"https://github.com/Manideep230/nimflick/blob/main/docs/build.md",
+   "sameAs":"https://github.com/Manideep230/nimflick","author":{"@type":"Person","name":"Manideep230","url":"https://github.com/Manideep230"}}
+  </script>
+  <script src="./demo.js" defer></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="./"><img width="36" height="36" src="icon.png" alt="">Nimflick</a>
+    <nav aria-label="Main"><a href="#how">How it works</a><a href="https://github.com/Manideep230/nimflick/blob/main/docs/guide.md">Guide</a><a class="repo" href="https://github.com/Manideep230/nimflick">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <div class="wrap hero">
+      <section class="pitch">
+        <div class="label"><i></i> Windows &amp; macOS <span> / </span> 0.2 preview</div>
+        <h1>Point once.<br><em>Find it again.</em></h1>
+        <p>Nimflick is an offline desktop assistant. Teach it a button, move the window, then ask where the button went.</p>
+        <div class="row">
+          <a class="btn dark" href="#get">Get Nimflick <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="https://github.com/Manideep230/nimflick"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M12 2 15 9 22 9.5 16.5 14 18.3 21.5 12 17.5 5.7 21.5 7.5 14 2 9.5 9 9Z"/></svg> Star on GitHub</a>
+        </div>
+        <small>No API key or account needed for visual matching.</small>
+      </section>
+      <section id="demo" aria-label="Interactive visual matching demo">
+        <div class="demohead"><strong><i></i> Try it here</strong><button id="reset" type="button">↺ &nbsp;Reset</button></div>
+        <div id="screen">
+          <canvas id="scene" width="960" height="600" aria-label="A movable sample note. The star in its toolbar is the target. Use the button below to try the demo."></canvas>
+          <span id="ring" aria-hidden="true"></span>
+        </div>
+        <div class="actions">
+          <div><span class="step" id="step">Step 1 of 3</span><p id="status" role="status">Save the highlighted star.</p></div>
+          <button id="advance" class="btn dark" type="button" disabled>Remember star</button>
+        </div>
+        <noscript><a href="practice.gif">Watch the practice demo</a> or enable JavaScript for the interactive example.</noscript>
+      </section>
+    </div>
+    <section class="wrap how" id="how">
+      <div class="label">Visual bookmarks</div>
+      <h2>How Nimflick finds a button</h2>
+      <div class="steps">
+        <article><b>01</b><h3>Teach a spot</h3><p>Select a toolbar icon in a capture and call it “bold”. A small image stays in memory for the session.</p></article>
+        <article><b>02</b><h3>Move or zoom</h3><p>Capture again and ask “Where is bold?” Nimflick checks five sizes, from 75% to 200%. If it sees two matches, it asks you to narrow the search.</p></article>
+        <article><b>03</b><h3>Check the marker</h3><p>Guide points to a match. In Act, you can approve one click on an original-size match. Resized matches only show markers.</p></article>
+      </div>
+      <p class="fine">The browser demo compares pixels in a sample note at one size. It never captures your desktop. <a href="https://github.com/Manideep230/nimflick/blob/main/docs/design.md">Read how the desktop matcher works ↗</a></p>
+    </section>
+    <section id="get">
+      <div class="wrap start">
+        <div><div class="label">Developer preview</div><h2>Try it on your desktop</h2>
+          <p>Start in Practice to explore the app without screen access. Choose a successful run in GitHub Actions and download the archive for your computer.</p>
+          <a class="btn light" href="https://github.com/Manideep230/nimflick/actions/workflows/desktop.yml">Browse builds <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/Manideep230/nimflick/blob/main/docs/build.md">Setup guide</a>
+        </div>
+        <div class="systems">
+          <div>Windows <strong>x64</strong></div>
+          <div>macOS <strong>Apple silicon · Intel</strong></div>
+          <div>Portable JAR <strong>Java 17+</strong></div>
+          <small>GitHub may require sign-in to download builds. Windows builds are unsigned and macOS builds are not notarized.</small>
+        </div>
+      </div>
+    </section>
+    <section class="wrap faq">
+      <h2>Common questions</h2>
+      <details><summary>Can I use Nimflick without AI?</summary><p>Yes. Learning a spot, matching it and showing a marker all work locally. The optional AI features require separate services.</p></details>
+      <details><summary>Which local AI models can I use?</summary><p>Use an Ollama vision model such as qwen2.5vl:7b to ask about a selected region. A local whisper.cpp server can transcribe a short voice task. <a href="https://github.com/Manideep230/nimflick/blob/main/docs/guide.md#optional-local-ai">Set up local AI</a>.</p></details>
+      <details><summary>What happens to my screenshots?</summary><p>Desktop captures remain in memory. An optional model sees a selected crop only after approval. Check the local service’s own privacy settings. <a href="https://github.com/Manideep230/nimflick/blob/main/SECURITY.md">Read about privacy and limits</a>.</p></details>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="./"><img src="icon.png" width="30" height="30" alt="">Nimflick</a>
+    <a href="https://github.com/Manideep230/nimflick/issues/new/choose">Give feedback</a><a href="https://github.com/Manideep230/nimflick/blob/main/CONTRIBUTING.md">Contribute</a><button id="share" type="button" aria-live="polite">Copy link</button>
+  </footer>
+</body>
+</html>
