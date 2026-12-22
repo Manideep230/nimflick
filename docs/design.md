@@ -32,11 +32,13 @@ flowchart TD
 
 ## How a spot is learned
 
-[Spot](../src/nimflick/Spot.java) copies a 57 × 37 rectangle centered on the chosen icon. It picks a high-contrast pixel in each of sixteen cells. At search time it checks those pixels first and compares every pixel in promising patches. It rejects flat tiles, excessive candidates and spatially distinct matches. This approach tolerates translation. Changes to scale, theme, antialiasing or layout can yield no match. A match establishes visual similarity only.
+[Spot](../src/nimflick/Spot.java) copies a 57 × 37 rectangle centered on the chosen icon. For each size (75%, 100%, 125%, 150% and 200%) the matcher samples both sides of strong edges in a four-by-four grid. It tries the strongest edges first. A coarse contrast check rules out flat backgrounds for resized candidates. Promising candidates receive a full RGB comparison. Resized matches have a separate error limit bounded by the variation of the patch. No learned image leaves the search routine for inference.
+
+The search continues after finding a match, including at other sizes. Distinct hits more than six pixels apart cause a refusal. Only an original-size match can propose a click. Resized hits report their scale and can only show a marker. The matcher can miss rerendered glyphs, theme changes and intermediate sizes. Test fixtures cover independently resized screens with three interpolation methods. They measure synthetic cases only.
 
 ## What the model can return
 
-[LocalAI](../src/nimflick/LocalAI.java) resizes the crop to at most 1440 pixels on its longest side. It uses the [Ollama generate API](https://docs.ollama.com/api/generate) with streaming off. A successful proposal might look like this.
+[LocalAI](../src/nimflick/LocalAI.java) resizes the crop to at most 1440 pixels on its longest side. It uses the [Ollama generate API](https://docs.ollama.com/api/generate) with streaming off and a JSON schema that bounds the coordinates, explanation and action names. In Guide, or unless the user starts an Act task with `click `, the schema allows only markers and answers. Nimflick enforces the same rule again after decoding and rejects truncated replies. A successful proposal might look like this.
 
 ```json
 {"action":"point","x":750,"y":220,"note":"The paragraph menu is near the upper right."}

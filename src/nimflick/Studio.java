@@ -158,7 +158,7 @@ final class Studio extends JPanel {
             if(!name.matches("[a-z0-9][a-z0-9 _-]{0,29}") || spots.containsKey(name))
                 throw new IllegalArgumentException("Use a unique name of 1–30 letters, numbers, spaces, dashes or underscores.");
             spots.put(name,spot);
-            status("Spot learned","Capture again and ask “find "+name+"” or choose it from Spots. Keep the same zoom and theme.",true);
+            status("Spot learned","Capture again and ask “find "+name+"” or choose it from Spots. Resized matches show a marker only.",true);
         }catch(IllegalArgumentException e){status("Choose another spot",e.getMessage(),false);}
     }
 
@@ -173,16 +173,23 @@ final class Studio extends JPanel {
         menu.show(library,0,-menu.getPreferredSize().height);
     }
 
+    static String spotName(String task) {
+        String text=task.toLowerCase(java.util.Locale.ROOT).strip().replaceFirst("[.!?]+$","").strip();
+        for(String prefix:new String[]{"where is ","show me ","locate ","find ","click "})
+            if(text.startsWith(prefix))return text.substring(prefix.length()).strip();
+        return null;
+    }
+
     private boolean recall(String request) {
         String s=request.toLowerCase(java.util.Locale.ROOT).strip();
-        if(!s.startsWith("find ") && !s.startsWith("click "))return false;
-        String name=s.substring(s.indexOf(' ')+1).strip();
+        String name=spotName(s);
+        if(name==null)return false;
         Spot spot=spots.get(name);
         if(spot==null)return false;
         final var image=shot.image();final Rectangle region=new Rectangle(area);
-        Action.Kind kind=guide || s.startsWith("find ")?Action.Kind.POINT:Action.Kind.CLICK;
-        background("Finding spot","Matching the saved patch locally.",()->spot.find(image,region),
-            p->present(Action.at(kind,p,"Found “"+name+"”. Verify the highlighted target.")));
+        boolean click=LocalAI.allowClick(s,guide);
+        background("Finding spot","Checking five sizes on this device.",()->spot.locate(image,region),
+            match->present(match.propose(name,click)));
         return true;
     }
 
@@ -262,7 +269,11 @@ final class Studio extends JPanel {
                 T result=call.call();
                 SwingUtilities.invokeLater(()->{
                     if(v!=version)return;
-                    busy=false;worker=null;mic=null;sync();complete.accept(result);
+                    busy=false;worker=null;mic=null;
+                    if(!practice && shot!=null && shot.expired()){
+                        clearShot();status("Preview expired","Capture again to refresh the target.",false);return;
+                    }
+                    sync();complete.accept(result);
                 });
             } catch(Exception e) {
                 SwingUtilities.invokeLater(()->{
@@ -317,7 +328,7 @@ final class Studio extends JPanel {
             +"In Desktop, choose Capture and switch to the target window. Only the primary display is supported.\n"
             +"Click the preview to choose a target. Guide shows a marker. Act performs one reviewed action.\n"
             +"Drag to limit what you share with a local vision model. Double-check all suggested targets.\n"
-            +"Click a target and choose Teach spot. Find it by name in later captures at the same zoom.\n"
+            +"Click a target and choose Teach spot. Ask “where is search?” for a spot named search. Resized matches only show markers.\n"
             +"Clear or switching to Practice forgets all spots. Cancel discards the current capture.\n\n"
             +"Act also accepts “scroll up”, “scroll down” and “type Hello” without a model.\n"
             +"Focus the intended text field during the countdown. Use a US layout and release modifier keys.\n"

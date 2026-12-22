@@ -60,11 +60,12 @@ record Action(Kind kind, int x, int y, String text, String note) {
             throw new IllegalArgumentException("Unexpected model fields.");
         String action = Json.string(data.get("action"));
         String note = Json.string(data.get("note"));
+        if (note.length() > 180) throw new IllegalArgumentException("Model explanation is too long.");
+        int x = position(data.get("x"), area.x, area.width);
+        int y = position(data.get("y"), area.y, area.height);
         if (action.equals("answer")) return reply(note);
         if (!action.equals("click") && !action.equals("point"))
             throw new IllegalArgumentException("Unsupported model action.");
-        int x = position(data.get("x"), area.x, area.width);
-        int y = position(data.get("y"), area.y, area.height);
         Kind kind = guide || action.equals("point") ? Kind.POINT : Kind.CLICK;
         return new Action(kind, x, y, "", note);
     }

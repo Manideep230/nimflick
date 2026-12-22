@@ -23,8 +23,8 @@ A fresh capture starts in the mode you selected. Guide places a marker for four 
 
 | Command | Mode | Effect |
 | --- | --- | --- |
-| `find bold` | Guide or Act | Locate the spot named `bold` and propose a marker. |
-| `click bold` | Act | Propose one click at a unique match. Guide downgrades this to a marker. |
+| `find bold`, `locate bold`, `show me bold` or `where is bold?` | Guide or Act | Locate the spot named `bold` and propose a marker. |
+| `click bold` | Act | Review one original-size match. Resized matches and Guide always use markers. |
 | `scroll up` or `scroll down` | Act | Move to the center of the selected area and scroll three ticks. |
 | `type Hello world` | Act | Confirm the line, then focus a blank text field during the countdown. No Enter key is sent. |
 
@@ -34,17 +34,23 @@ Typing supports 1–120 printable US keyboard characters. Turn off Caps Lock and
 
 Click a distinctive icon in the preview, then select **Teach spot**. Inspect the 57 × 37 pixel patch and enter a unique name. Up to ten patches stay in memory across captures. Use **Spots** to recall one or forget all of them. **Clear**, switching to Practice, and quitting also forget the patches. **Cancel** discards the current preview but keeps learned spots.
 
+### Find a button after zooming
+
+Teach the control once, change the zoom, capture the window again and ask `where is bold?`. Nimflick compares five sizes relative to the patch you saved, from 75% to 200%. It shows the estimated size when it finds a resized control. To click a resized button, inspect and teach the new appearance first. If multiple matches are visible, narrow the search with a rectangle. If a theme or layout has changed, teach a fresh spot.
+
 ## Optional local AI
 
 ### Ask about a selection
 
-Install [Ollama](https://ollama.com/) and choose a local vision model that fits your machine. To obtain the default model, run the following command.
+Install a version of [Ollama](https://ollama.com/) that supports [structured outputs](https://docs.ollama.com/capabilities/structured-outputs) and choose a local vision model that fits your machine. To obtain the default model, run the following command.
 
 ```sh
 ollama pull qwen2.5vl:7b
 ```
 
 Start Ollama. Use Nimflick’s sliders button if you installed a different vision model. Capture the screen and drag a rectangle around the relevant controls. Enter a question such as “Where is the paragraph menu?” and review the selection before confirming.
+
+Questions ask for a marker or explanation. To request a click proposal, select Act and start your task with `click `. A proposal still needs your approval.
 
 The request sends the crop and your task to `127.0.0.1:11434/api/generate`. Guide accepts a pointer or explanation. Act can also propose one click. A model cannot supply keystrokes. The server and model determine how they process the request, so check their configuration before sharing private material.
 

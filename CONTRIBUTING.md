@@ -25,10 +25,10 @@ Run this on each supported OS in a disposable desktop session. Record the OS bui
 - [ ] Capture a blank editor. Check the preview at normal and high display scaling.
 - [ ] Deny and grant relevant permissions using the OS settings. Check that failed captures show a helpful error.
 - [ ] Mark a harmless viewport target. Verify marker placement and automatic dismissal.
-- [ ] Teach a toolbar icon, move the editor, recapture and find it. Try a duplicate and a scale change.
+- [ ] Teach a toolbar icon, move the editor, recapture and find it. Try a duplicate and a scale change. Confirm duplicates are rejected and resized matches show only markers.
 - [ ] Cancel during the countdown. Change the foreground window after capturing and check the stale-screen warning.
 - [ ] Approve a single harmless click. Confirm the preview clears and no second step runs.
 - [ ] Type a short test line in a blank field on a US layout. Move the pointer during a longer line and verify interruption.
-- [ ] With an installed local vision model, inspect the selection confirmation, reject a proposal, and try an ambiguous prompt.
+- [ ] With an installed local vision model, inspect the selection confirmation, reject a proposal, and try an ambiguous prompt. Verify that a question in Act cannot request a click.
 - [ ] With a local speech server, discard a clip and transcribe another. Verify that no transcript runs automatically.
 - [ ] Build a native app with `java Package.java`. Launch it from a fresh folder and repeat the permission checks.

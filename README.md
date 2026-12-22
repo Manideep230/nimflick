@@ -8,6 +8,8 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-17765c?style=flat"></a>
 </p>
 
+<h1 align="center">Nimflick · Offline desktop assistant for Windows and macOS</h1>
+
 <p align="center">
   <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
   <a href="docs/guide.md">User guide</a> &nbsp;·&nbsp;
@@ -16,9 +18,11 @@
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
-**Nimflick is a local-first desktop assistant for Windows and macOS.** Point to a toolbar button and give it a name. Move the window, capture it again, and ask Nimflick to find the button. It can mark the target on screen or click once with your approval.
+**Teach Nimflick a toolbar button once. Move the window, change the zoom and ask “Where is Bold?”** Nimflick searches the new screenshot on your computer. A marker shows where it found the button. If two icons match, it asks you to narrow the search.
 
-Visual matching works offline with no account or API key. Add a local vision model to ask questions about a selected part of your screen, or dictate a task with a local speech model.
+Visual matching works offline without an account, an API key or a GPU. For local AI assistance, ask an **Ollama** vision model about a selected area or dictate a task with **whisper.cpp**. Review each action before it runs.
+
+**New in the 0.2 preview** · Five-size image matching, natural-language shortcuts for learned buttons and structured replies from local vision models. [See how matching works](docs/design.md#how-a-spot-is-learned).
 
 <p align="center">
   <a href="docs/practice.gif"><img src="docs/preview.png" width="94%" alt="The Practice canvas highlights the first checkbox and shows the proposed click for approval."></a>
@@ -50,7 +54,7 @@ If you downloaded the ZIP, open a terminal in the extracted directory and run th
 3. Move the editor window and capture it again. Enter `find bold` and select **Preview**. Choose **Show on screen** to see a four-second marker.
 4. To try a click, capture again, switch to **Act**, and preview `click bold`. Check the target before approving.
 
-Nimflick remembers up to ten spots for the current session. The same icon can look different after a theme or zoom change. If several controls match, drag a smaller search area over the preview.
+Nimflick keeps up to ten visual bookmarks in memory for this session. It checks 75%, 100%, 125%, 150% and 200% of the saved size. Resized matches only show a marker. Theme changes or redrawn icons may need a new example. If several controls match, drag a smaller search area over the preview.
 
 ## Choose how to work
 
@@ -70,6 +74,10 @@ Nimflick remembers up to ten spots for the current session. The same icon can lo
 The [desktop workflow](https://github.com/Manideep230/nimflick/actions/workflows/desktop.yml) targets Windows x64, Apple silicon, and Intel Macs. Each successful job produces a native app archive and a portable Java 17+ JAR. See the [build guide](docs/build.md) for local packaging and verification.
 
 Automated tests use synthetic screenshots, simulated input, and local HTTP fixtures. They do not establish live recognition accuracy or validate OS permissions on your computer. [Report a bug](https://github.com/Manideep230/nimflick/issues/new/choose) with a reproducible example, or start with the [contribution guide](CONTRIBUTING.md).
+
+## Help improve recognition
+
+Try the same button before and after a zoom change. [Tell us what worked or failed](https://github.com/Manideep230/nimflick/issues/new?template=bug_report.yml) with your OS and zoom level. Please use a sample document and leave out personal data. If Nimflick saves you time, **star the repository** so you can find it again.
 
 ## License
 

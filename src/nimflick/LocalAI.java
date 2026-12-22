@@ -23,6 +23,22 @@ final class LocalAI {
         x and y are integers from 0 to 1000 relative to this exact image. Top left is 0,0.
         Aim for the center of a visible control. Use one plain sentence for note, maximum 180 characters.
         """;
+    // Constrain generation as well as validating the reply independently.
+    private static String schema(boolean allowClick) {
+        return """
+            {"type":"object","additionalProperties":false,
+             "required":["action","x","y","note"],"properties":{
+               "action":{"type":"string","enum":%s},
+               "x":{"type":"integer","minimum":0,"maximum":1000},
+               "y":{"type":"integer","minimum":0,"maximum":1000},
+               "note":{"type":"string","minLength":1,"maxLength":180}}}
+            """.formatted(allowClick ? "[\"point\",\"click\",\"answer\"]" : "[\"point\",\"answer\"]");
+    }
+
+    static boolean allowClick(String goal, boolean guide) {
+        return !guide && goal.strip().toLowerCase(java.util.Locale.ROOT).startsWith("click ");
+    }
+
     private static final int LIMIT = 512 * 1024;
     private static final HttpClient HTTP = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(4)).proxy(ProxySelector.of(null))
@@ -49,9 +65,10 @@ final class LocalAI {
         if (!model.matches("[a-zA-Z0-9_./:-]{1,96}") || model.toLowerCase(java.util.Locale.ROOT).contains("cloud"))
             throw new IllegalArgumentException("Choose an installed local Ollama model.");
         if (goal.isBlank() || goal.length() > 600) throw new IllegalArgumentException("Enter a task of 1–600 characters.");
-        String mode = guide ? "Only point or answer. " : "Propose one step. ";
+        boolean click = allowClick(goal, guide);
+        String mode = click ? "Propose one step. " : "Only point or answer. Never click. ";
         String picture = Base64.getEncoder().encodeToString(png(image,area));
-        return "{\"model\":" + Json.quote(model) + ",\"stream\":false,\"format\":\"json\","
+        return "{\"model\":" + Json.quote(model) + ",\"stream\":false,\"format\":" + schema(click) + ","
              + "\"options\":{\"temperature\":0,\"num_predict\":300},\"system\":" + Json.quote(INSTRUCTIONS)
              + ",\"prompt\":" + Json.quote(mode + "User task: " + goal) + ",\"images\":[\"" + picture + "\"]}";
     }
@@ -63,8 +80,11 @@ final class LocalAI {
     static Action propose(String model, String goal, BufferedImage image, Rectangle area, boolean guide, int port) throws Exception {
         byte[] request = payload(model,goal,image,area,guide).getBytes(UTF_8);
         String json = post(port, "/api/generate", "application/json", request);
-        String answer = Json.string(Json.object(Json.parse(json)).get("response"));
-        return Action.fromModel(answer, area, guide);
+        var envelope = Json.object(Json.parse(json));
+        if (Boolean.FALSE.equals(envelope.get("done")) || "length".equals(envelope.get("done_reason")))
+            throw new IOException("The model stopped early. Select a smaller area or shorten the task.");
+        String answer = Json.string(envelope.get("response"));
+        return Action.fromModel(answer, area, !allowClick(goal, guide));
     }
 
     static String transcribe(byte[] wav) throws Exception {return transcribe(wav,8080);}

@@ -10,9 +10,9 @@ import javax.imageio.ImageIO;
 
 /** Build and launch-check a native app image on the current OS with JDK 21. */
 public final class Package {
-    static final String VERSION = "0.1.0";
+    static final String VERSION = "0.2.0";
     // macOS jpackage requires a positive leading number for CFBundleVersion.
-    static final String MAC_BUILD = "1";
+    static final String MAC_BUILD = "2";
 
     public static void main(String[] args) throws Exception {
         String os=System.getProperty("os.name");
