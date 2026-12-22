@@ -35,12 +35,13 @@ jobs:
         run: java Build.java test
       - name: Package and smoke-test the native launcher
         run: java Package.java
-      - name: Prepare Windows archive
+      - name: Create and test the Windows archive
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
           Copy-Item LICENSE,README.md -Destination build/native/Nimflick
           Compress-Archive -LiteralPath build/native/Nimflick -DestinationPath build/Nimflick-${{ matrix.target }}.zip
+          7z t build/Nimflick-${{ matrix.target }}.zip
       - name: Check macOS architecture and ad hoc signature
         if: runner.os == 'macOS'
         env:
@@ -51,13 +52,11 @@ jobs:
           lipo "$app/Contents/MacOS/Nimflick" -verify_arch "$EXPECTED_ARCH"
           codesign --verify --deep --strict "$app"
           plutil -extract NSMicrophoneUsageDescription raw "$app/Contents/Info.plist"
-      - name: Preserve macOS bundle permissions
+      - name: Preserve macOS bundle permissions and test the archive
         if: runner.os == 'macOS'
         run: |
           ditto -c -k --keepParent build/native/Nimflick.app build/Nimflick-${{ matrix.target }}.zip
-      - name: Test archive integrity
-        shell: bash
-        run: unzip -tq build/Nimflick-${{ matrix.target }}.zip
+          unzip -tq build/Nimflick-${{ matrix.target }}.zip
       - name: Upload app, portable JAR and license
         uses: actions/upload-artifact@v7
         with:
