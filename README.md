@@ -28,7 +28,9 @@ Visual matching works offline with no account or API key. Add a local vision mod
 
 ## Quick start
 
-Install a [JDK 21](https://adoptium.net/temurin/releases/?version=21). The build uses the JDK alone. Clone the repository or [download the source](https://github.com/Manideep230/nimflick/archive/refs/heads/main.zip).
+**Try the app.** [Get a development build](docs/build.md#get-a-development-build) for Windows, Apple silicon, or Intel Mac. Each native archive includes Java. Windows builds are unsigned and macOS builds are not notarized.
+
+**Build from source.** Install a [JDK 21](https://adoptium.net/temurin/releases/?version=21). The build uses the JDK alone. Clone the repository or [download the source](https://github.com/Manideep230/nimflick/archive/refs/heads/main.zip).
 
 ```sh
 git clone https://github.com/Manideep230/nimflick.git

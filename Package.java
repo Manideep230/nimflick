@@ -10,6 +10,10 @@ import javax.imageio.ImageIO;
 
 /** Build and launch-check a native app image on the current OS with JDK 21. */
 public final class Package {
+    static final String VERSION = "0.1.0";
+    // macOS jpackage requires a positive leading number for CFBundleVersion.
+    static final String MAC_BUILD = "1";
+
     public static void main(String[] args) throws Exception {
         String os=System.getProperty("os.name");
         boolean win=os.startsWith("Windows");
@@ -26,7 +30,7 @@ public final class Package {
         String tool=Path.of(System.getProperty("java.home"),"bin",win?"jpackage.exe":"jpackage").toString();
         var cmd=new ArrayList<>(List.of(tool,"--name","Nimflick","--type","app-image","--dest",stage.toString(),
                 "--input","build/app","--main-jar","Nimflick.jar","--main-class","nimflick.Nimflick",
-                "--icon",icon.toString(),"--app-version","0.1.0","--vendor","Nimflick contributors",
+                "--icon",icon.toString(),"--app-version",win ? VERSION : MAC_BUILD,"--vendor","Nimflick contributors",
                 "--add-modules","java.desktop,java.net.http,java.logging,java.naming,jdk.crypto.ec,jdk.charsets"));
         if(!win) cmd.addAll(List.of("--mac-package-identifier","app.nimflick.desktop"));
         run(cmd,300);
@@ -41,8 +45,9 @@ public final class Package {
         }
         if(!win){
             String plist=root.resolve("Nimflick.app/Contents/Info.plist").toString();
-            run(List.of("/usr/libexec/PlistBuddy","-c",
-                "Add :NSMicrophoneUsageDescription string Record a short task for your local transcription server.",plist),30);
+            run(List.of("/usr/bin/plutil","-replace","CFBundleShortVersionString","-string",VERSION,plist),30);
+            run(List.of("/usr/bin/plutil","-replace","NSMicrophoneUsageDescription","-string",
+                "Record a short task for your local transcription server.",plist),30);
             run(List.of("/usr/bin/codesign","--force","--deep","--sign","-",root.resolve("Nimflick.app").toString()),60);
         }
         Path exe=root.resolve(win?"Nimflick/Nimflick.exe":"Nimflick.app/Contents/MacOS/Nimflick");
